@@ -19,6 +19,20 @@ this project adheres to
   transport-authenticated sender ID, so a participant cannot frame another by
   labeling a crafted contribution with the victim's identifier. This is a
   breaking signature change for direct callers. (#571)
+- Add typed constants for the three authorized function types, with
+  round-tripping to and from the SDK's enum, so callers can branch on a function
+  type without reaching into the generated XDR names. An unrecognised value
+  returns the existing unsupported-function-type error rather than a zero value.
+  (#674)
+
+- Add `IsFullySigned`, which reports whether every node of an entry that needs a
+  signature has one, at every delegate depth. A source-account entry is reported
+  as not requiring a signature rather than as unsigned, and an empty `ScvVec`
+  counts as unsigned, matching `Inspect`. (#675)
+
+- The verification service's health response now reports the library version and
+  build commit, so an operator can tell what is actually running rather than
+  inferring it from the deployed image tag. (#677)
 - Add `CheckBatchNonces`, which refuses a batch where one address reuses a
   nonce. `AuthorizeAll` runs it before any signer is called, so a hardware
   wallet is never asked to approve a batch the host would reject on chain.
